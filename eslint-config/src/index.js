@@ -896,6 +896,11 @@ const b9g = {
 			"A function declaration, method, or getter must state its return type.",
 		),
 
+		"no-xOf": selectorRule(
+			"FunctionDeclaration[id.name=/[a-z0-9]Of$/], VariableDeclarator[id.name=/[a-z0-9]Of$/] > :matches(ArrowFunctionExpression, FunctionExpression), :matches(MethodDefinition, TSAbstractMethodDefinition, TSMethodSignature, Property[method=true])[key.name=/[a-z0-9]Of$/]",
+			"`Of` is just function application. `statusOf(response)` names the result, hides the operation, and implies an ownership it never defines. Name the operation: `parseStatus(response)`.",
+		),
+
 		"no-deep-optional-chaining": selectorRule(
 			":matches(MemberExpression, CallExpression)[optional=true] :matches(MemberExpression, CallExpression)[optional=true]",
 			"More than one `?.` in a chain. One at a trust boundary is fine; a chain is a broken data model.",
