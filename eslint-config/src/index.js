@@ -174,10 +174,10 @@ const noLeadingTypeOperator = {
 					const after = source.text
 						.slice(operator.range[1], first.range[0])
 						.replace(/^[^\S\n]+/, "");
-					return fixer.replaceTextRange(
-						[previous.range[1], first.range[0]],
-						before + after,
-					);
+					return fixer.replaceTextRange([
+						previous.range[1],
+						first.range[0],
+					], before + after);
 				},
 			});
 		}
@@ -644,10 +644,9 @@ const importOrdering = {
 
 				// Each import carries the comment written above it.
 				const slice = (entry) => {
-					const start =
-						entry.index === 0
-							? entry.node.range[0]
-							: block[entry.index - 1].range[1];
+					const start = entry.index === 0
+						? entry.node.range[0]
+						: block[entry.index - 1].range[1];
 					return source.text
 						.slice(start, entry.node.range[1])
 						.replace(/^\s*\n/, "");
@@ -768,8 +767,7 @@ const adjacentMergedInterfaces = {
 		function unwrap(node) {
 			if (
 				(node.type === "ExportNamedDeclaration" ||
-					node.type === "ExportDefaultDeclaration") &&
-				node.declaration
+					node.type === "ExportDefaultDeclaration") && node.declaration
 			) {
 				return node.declaration;
 			}

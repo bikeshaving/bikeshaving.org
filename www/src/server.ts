@@ -87,28 +87,34 @@ async function writePublicFile(
 }
 
 self.addEventListener("install", (ev) => {
-	ev.waitUntil((async () => {
-		const publicDir = await self.directories.open("public");
-		const routes = ["/"];
-		for (const route of routes) {
-			const response = await fetch(route);
-			const html = await response.text();
-			const path = route === "/"
-				? "index.html"
-				: `${route.slice(1)}/index.html`;
-			await writePublicFile(publicDir, path, html);
-		}
+	ev.waitUntil(
+		(async () => {
+			const publicDir = await self.directories.open("public");
+			const routes = ["/"];
+			for (const route of routes) {
+				const response = await fetch(route);
+				const html = await response.text();
+				const path = route === "/"
+					? "index.html"
+					: `${route.slice(1)}/index.html`;
+				await writePublicFile(publicDir, path, html);
+			}
 
-		await writePublicFile(publicDir, "_headers", HEADERS_FILE);
+			await writePublicFile(publicDir, "_headers", HEADERS_FILE);
 
-		// Without a 404.html, Pages serves index.html with a 200 for every
-		// unknown path (SPA fallback) — soft 404s on a content site.
-		const notFound = await renderer.render(jsx`
+			// Without a 404.html, Pages serves index.html with a 200 for every
+			// unknown path (SPA fallback) — soft 404s on a content site.
+			const notFound = await renderer.render(jsx`
       <${Page} title="bikeshaving — not found">
         <h1>404 — Not Found</h1>
         <p>There is nothing at this address. <a href="/">Return home.</a></p>
       <//>
     `);
-		await writePublicFile(publicDir, "404.html", "<!DOCTYPE html>" + notFound);
-	})());
+			await writePublicFile(
+				publicDir,
+				"404.html",
+				"<!DOCTYPE html>" + notFound,
+			);
+		})(),
+	);
 });
