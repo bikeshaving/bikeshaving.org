@@ -34,7 +34,7 @@
     "eslint": ">=9",
     "eslint-plugin-acrocase": ">=0.0.1",
     "eslint-plugin-crank": ">=0.2.2",
-    "eslint-plugin-esfold": ">=0.1.2"
+    "eslint-plugin-esfold": ">=0.1.15"
   },
   "scripts": {
     "build": "libuild build",
