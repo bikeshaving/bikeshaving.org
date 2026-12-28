@@ -70,10 +70,11 @@ jobs:
             exit 1
           fi
 
-      # Staged from eslint-config/, never the repository root. That
-      # distinction is load-bearing: the root manifest is `private: true` and
-      # is the npm workspace holding both this package and the website, so a
-      # root publish would either refuse outright or ship the wrong tree.
+      # `libuild stage` builds, then runs `npm stage publish` from inside
+      # eslint-config/dist/, never eslint-config/ or the repository root. The
+      # package manifest ships only dist/ and points `exports` at ./src, so
+      # staging it directly would ship no code; its `prepublishOnly` refuses
+      # that as a second line of defence, and dist/ carries no scripts.
       - name: Stage the release
         working-directory: eslint-config
-        run: npm stage publish --provenance
+        run: npx libuild stage --provenance --no-save

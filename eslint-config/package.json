@@ -41,5 +41,8 @@
     "stage": "libuild stage --provenance",
     "prepublishOnly": "echo 'ERROR: Cannot publish from root directory. Use libuild to publish or stage the package.' && exit 1"
   },
-  "module": "./dist/index.js"
+  "module": "./dist/index.js",
+  "devDependencies": {
+    "@b9g/libuild": "^0.2.38"
+  }
 }
